@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lucas Domingues — vCard</title>
-<meta name="description" content="Lucas Domingues · Passionate developer, empowered leadership and tech enthusiast." />
+<title>Lucas Domingues | Product Software Engineer</title>
+<meta name="description" content="Lucas Domingues is a product software engineer building .NET APIs and microservices for fintech and SaaS products." />
 <meta name="author" content="Lucas Domingues" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#05060a" />
@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
 <meta property="og:type" content="profile" />
 <meta property="og:title" content="Lucas Domingues — Product Software Engineer" />
-<meta property="og:description" content="Passionate developer, empowered leadership and tech enthusiast building scalable product systems." />
+<meta property="og:description" content="Lucas Domingues is a product software engineer building .NET APIs and microservices for fintech and SaaS products." />
 <meta property="og:url" content="https://luchdom.com/" />
 <meta property="og:site_name" content="Lucas Domingues" />
 <meta property="og:image" content="https://luchdom.com/og-image.png" />
@@ -26,7 +26,7 @@
 <meta property="profile:username" content="luchdom" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Lucas Domingues — Product Software Engineer" />
-<meta name="twitter:description" content="Passionate developer, empowered leadership and tech enthusiast building scalable product systems." />
+<meta name="twitter:description" content="Lucas Domingues is a product software engineer building .NET APIs and microservices for fintech and SaaS products." />
 <meta name="twitter:image" content="https://luchdom.com/og-image.png" />
 <script type="application/ld+json">
 {
@@ -36,7 +36,7 @@
   "alternateName": "luchdom",
   "url": "https://luchdom.com/",
   "jobTitle": "Product Software Engineer",
-  "description": "Passionate developer, empowered leadership and tech enthusiast building scalable systems, APIs, microservices, and product delivery.",
+  "description": "Lucas Domingues is a product software engineer building .NET APIs and microservices for fintech and SaaS products.",
   "address": {
     "@type": "PostalAddress",
     "addressCountry": "BR"
@@ -404,9 +404,15 @@
   body.light .btn-ghost:hover { color: var(--violet); }
 
   @media (max-width: 720px) {
-    .card { grid-template-columns: 1fr; }
+    .card { grid-template-columns: minmax(0, 1fr); }
     .pane-left { border-right: none; border-bottom: 1px solid var(--panel-line); }
     .socials { margin-top: 22px; }
+  }
+
+  @media (max-width: 380px) {
+    .pane-left, .pane-right { padding-inline: 20px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions { flex-direction: column; }
   }
 </style>
 </head>
