@@ -4,12 +4,14 @@ Personal vCard site for Lucas Domingues, served by GitHub Pages.
 
 ## Development
 
-Edit the readable source at `src/index.html`. Alternate draft pages are kept in `src/` so the repository root stays focused on published assets.
+Edit the readable source at `src/index.html`. Keep alternate drafts in `src/`.
+GitHub Pages builds the repository root with `_config.yml`, which excludes
+`src/` and development files.
 
-Build the minified page served by GitHub Pages:
+Run these commands to build the minified homepage.
 
 ```sh
-npm install
+npm ci
 npm run build
 ```
 
