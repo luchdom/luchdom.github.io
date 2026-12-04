@@ -4,3 +4,4 @@ exclude:
   - package.json
   - package-lock.json
   - src
+  - scripts

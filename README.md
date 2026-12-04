@@ -1,18 +1,50 @@
 # luchdom.com
 
-Personal vCard site for Lucas Domingues, served by GitHub Pages.
+Lucas Domingues’s engineering portfolio. GitHub Pages serves the built homepage
+from the repository root.
 
-## Development
+## Build and preview
 
-Edit the readable source at `src/index.html`. Keep alternate drafts in `src/`.
-GitHub Pages builds the repository root with `_config.yml`, which excludes
-`src/` and development files.
-
-Run these commands to build the minified homepage.
+Install the build dependency, build the page, and start the preview.
 
 ```sh
 npm ci
 npm run build
+npm run preview
 ```
 
-The generated `index.html` is committed intentionally so GitHub Pages can serve it as a static file.
+Open <http://localhost:4173/> on the Mac. On a phone connected to the same
+Wi-Fi, use the network address printed by the preview command. Rebuild after
+an edit and refresh the same address. Set `PORT` to choose a different port
+or `HOST=127.0.0.1` for a loopback-only preview.
+
+The generated `index.html` includes the artwork, fonts, scroll animation,
+and downloadable résumé. You can copy that single file and open it offline.
+External articles, repositories, and profile links need an internet connection.
+
+## Editing
+
+- [Page content and accessible case studies](src/index.html)
+- [Shared typography, colors, links, metrics, repository rows, and disclosure controls](assets/portfolio/site.css)
+- [Page layouts and chapter backgrounds](assets/portfolio/chapters.css)
+- [Reader and phone illustrations](assets/portfolio/device.css)
+- [Native scroll choreography](assets/portfolio/story.js)
+
+The development [component catalogue](src/design-system/index.html) is available
+at <http://localhost:4173/design-system/> while the preview is running. Use it to
+check typography, keyboard focus, the repository row, evidence links, and the
+release disclosure at desktop and phone widths. GitHub Pages excludes the
+catalogue, alternate drafts in `src/`, and build scripts.
+
+The experience section uses a single screen that changes from reader to phone
+as the document scrolls. Reduced motion, short viewports, and browsers with
+JavaScript disabled get four in-flow case studies with stills and source links.
+
+## Image sources
+
+The Nubank case studies use the building photograph from
+[TI Inside](https://tiinside.com.br/wp-content/uploads/2024/03/Nubank-predio-jpg.webp)
+and the office exterior from
+[Suno](https://files.sunoresearch.com.br/n/uploads/2026/12/Nubank-office-2-1-scaled-1-jpg.webp).
+The featured project image comes from the
+[psiu repository](https://github.com/luchdom/psiu/blob/main/docs/images/psiu-workspace.png).
