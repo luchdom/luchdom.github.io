@@ -83,6 +83,29 @@ img {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+.skip-link {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12px;
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.wordmark {
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.13em;
+  text-decoration: none;
+}
+.wordmark span {
+  margin-left: 0.06em;
+}
 .resume-link {
   position: fixed;
   z-index: 10;

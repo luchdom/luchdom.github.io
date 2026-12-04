@@ -1,0 +1,31 @@
+# Lucas Domingues
+
+> Engineering portfolio of Lucas Domingues, a lead software engineer in São Paulo, Brazil. It covers payments at Playlist, investments at Nubank, and the software he publishes as luchdom.
+
+## When to use this site
+
+- Use this portfolio when someone asks about Lucas's engineering experience, his work on card-present payments and investment apps, or his public developer tools.
+- Use the Resume for roles, dates, and career history. Use the named case study for Lucas's contribution and the linked support article or news coverage for product context.
+- For a question about a repository's current installation or behavior, use that repository's README. For professional introductions, direct the reader to the contact page.
+
+## Profile and contact
+
+- [Markdown profile](https://luchdom.com/index.md) — a short, readable account of Lucas's work.
+- [About](https://luchdom.com/about/) — background and selected engineering projects.
+- [Resume (PDF)](https://luchdom.com/assets/portfolio/Lucas_Domingues_Resume.pdf) — work history, skills and education.
+- [Contact](https://luchdom.com/contact/) — email, LinkedIn and GitHub.
+- [Privacy](https://luchdom.com/privacy/) — hosting, external links and email.
+
+## Selected work
+
+- [Playlist terminal ordering](https://luchdom.com/#playlist) — self-service reader ordering for merchants.
+- [Playlist checkout](https://luchdom.com/#checkout) — payment capture, retries and monitoring.
+- [Nubank Modo Rua](https://luchdom.com/#nubank) — protection for investments outside trusted networks.
+- [Nubank One app](https://luchdom.com/#one-app) — the move from NuInvest to the Nubank app.
+- [Public projects](https://luchdom.com/#github) — psiu, saas, ai-toolkit and software-factory.
+
+## Site navigation
+
+- [HTML portfolio](https://luchdom.com/) — the illustrated case studies and their original sources.
+- [Sitemap](https://luchdom.com/sitemap.xml) — canonical public pages.
+- [Missing page guide](https://luchdom.com/404.md) — recovery links for an unknown URL.

@@ -1,0 +1,106 @@
+.reading-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+.reading-page > .shell {
+  width: 100%;
+}
+.reading-mast {
+  display: flex;
+  align-items: center;
+  min-height: clamp(70px, 10svh, 100px);
+}
+.reading-mast .wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+}
+.reading-mast .wordmark small {
+  margin-left: 0.8rem;
+  font: 400 0.78rem/1.4 var(--mono);
+  letter-spacing: 0;
+}
+.reading-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 7vw, 120px);
+  padding-block: clamp(50px, 10svh, 120px) clamp(64px, 10vw, 144px);
+}
+.reading-intro h1, .reading-intro h2 {
+  font-size: clamp(3.8rem, 7.6vw, 8rem);
+  font-weight: 500;
+  letter-spacing: -0.082em;
+  line-height: 0.98;
+}
+.reading-intro h1 span, .reading-intro h2 span {
+  color: #9e4435;
+}
+.reading-intro .eyebrow {
+  margin-bottom: 1.3rem;
+}
+.reading-intro > p:last-child {
+  max-width: 31ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1.12rem, 1.7vw, 1.55rem);
+  line-height: 1.55;
+  letter-spacing: -0.035em;
+}
+.reading-copy {
+  width: 100%;
+  max-width: 64ch;
+}
+.reading-copy > section {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.3rem 2.1rem;
+}
+.reading-copy h2, .reading-copy h3 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.35rem, 2.05vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.25;
+}
+.reading-copy p, .reading-copy ul {
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.reading-copy p + p, .reading-copy p + ul {
+  margin-top: 0.75rem;
+}
+.reading-copy ul {
+  padding-left: 1.3rem;
+}
+.reading-footer {
+  margin-top: auto;
+}
+.reading-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.1rem 1.6rem;
+  border-top: 1px solid var(--rule);
+  font: 450 0.82rem/1.6 var(--mono);
+}
+.reading-footer a {
+  padding-block: 0.6rem;
+  text-decoration: none;
+}
+.reading-footer a:hover, .reading-footer [aria-current="page"] {
+  text-decoration: underline;
+}
+@media (max-width: 780px) {
+  .reading-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 2.75rem;
+  }
+  .reading-intro > p:last-child {
+    margin-top: 1.05rem;
+  }
+}

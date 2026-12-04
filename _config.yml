@@ -5,3 +5,6 @@ exclude:
   - package-lock.json
   - src
   - scripts
+# The portfolio publishes raw Markdown alongside the HTML built by npm.
+optional_front_matter:
+  enabled: false
