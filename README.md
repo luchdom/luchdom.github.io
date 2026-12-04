@@ -1,7 +1,7 @@
 # luchdom.com
 
-Lucas Domingues’s engineering portfolio. GitHub Pages serves the built homepage
-from the repository root.
+Lucas Domingues’s engineering portfolio. GitHub Pages serves the built homepage,
+About, Contact, Privacy and custom 404 pages from the repository root.
 
 ## Build and preview
 
@@ -24,8 +24,10 @@ sequence requests each background as the visitor approaches its chapter.
 
 The same build produces [portfolio-standalone.html](portfolio-standalone.html).
 Use **Download offline copy** in the footer to save it. This single HTML file
-includes the artwork, fonts, animation, and resume PDF. External articles,
-repositories, and profile links need an internet connection.
+includes the artwork, fonts, animation, and Resume PDF. The fixed **Resume**
+link opens the PDF in a new tab on the live site and in the downloaded copy.
+Links to the public reading pages, articles, repositories, and profiles need an
+internet connection.
 
 ## Editing
 
@@ -34,6 +36,12 @@ repositories, and profile links need an internet connection.
 - [Page layouts and chapter backgrounds](assets/portfolio/chapters.css)
 - [Reader and phone illustrations](assets/portfolio/device.css)
 - [Native scroll choreography](assets/portfolio/story.js)
+- [Shared reading layout](src/pages/layout.html) and [reading page styles](assets/portfolio/reading.css)
+- [Guide for agents](llms.txt), [Markdown profile](index.md), and [404 guide](404.md)
+
+Edit the About, Contact, Privacy and 404 fragments in `src/pages/`, then run
+`npm run build`. The preview and GitHub Pages serve a custom HTML 404 for
+unknown paths. Markdown readers can open `/index.md` and `/404.md` directly.
 
 The development [component catalogue](src/design-system/index.html) is available
 at <http://localhost:4173/design-system/> while the preview is running. Use it to
