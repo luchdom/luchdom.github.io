@@ -442,9 +442,18 @@
   box-shadow: 0 9px 24px #343b322a;
 }
 .contact {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
   background: #101111;
   color: #f2f0e9;
   padding-bottom: clamp(24px, 3vw, 48px);
+}
+.contact > .shell {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .contact .eyebrow {
   color: #c2c1b7;
@@ -470,9 +479,11 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.8rem;
   margin-top: clamp(14px, 2.6vw, 40px);
+  margin-bottom: clamp(64px, 8vw, 140px);
 }
 .colophon {
-  margin-top: clamp(64px, 8vw, 140px);
+  align-self: stretch;
+  margin-top: auto;
   padding-top: 1.3rem;
   border-top: 1px solid #5b5d57;
   display: flex;
@@ -511,7 +522,7 @@
   .beat {
     grid-template-columns: 1fr;
     min-height: 0;
-    padding-block: 40px 24px;
+    padding-block: max(40px, calc(var(--resume-top) + var(--resume-height) + 10px)) 24px;
     gap: 10px;
   }
   .still {
@@ -655,6 +666,10 @@
   }
   .main-nav {
     gap: 1px;
+  }
+  .main-nav a {
+    padding-inline: 0;
+    font-size: 0.72rem;
   }
   .hero h1 {
     font-size: 15.9vw;
