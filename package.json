@@ -1,10 +1,11 @@
 {
   "name": "luchdom.github.io",
   "version": "1.0.0",
-  "description": "Personal vCard site for Lucas Domingues.",
+  "description": "Engineering portfolio for Lucas Domingues.",
   "private": true,
   "scripts": {
-    "build": "html-minifier-terser --case-sensitive --collapse-whitespace --remove-comments --remove-redundant-attributes --remove-script-type-attributes --remove-style-link-type-attributes --minify-css true --minify-js true --output index.html src/index.html"
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs"
   },
   "repository": {
     "type": "git",
