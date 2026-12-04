@@ -31,30 +31,45 @@ function inlineCSS(file) {
   );
 }
 
-let html = readFileSync(source, "utf8");
-html = html.replace(
+const sourceHTML = readFileSync(source, "utf8");
+// The source lives one level below the two generated pages.
+const webHTML = sourceHTML.replace(/\b(src|href)="\.\.\//g, '$1="');
+
+let standaloneHTML = sourceHTML
+  .replace(/<link rel="preload"[^>]*>/g, "")
+  .replace(/<a\b[^>]*\bdata-web-only\b[^>]*>[\s\S]*?<\/a>/g, "")
+  .replace('name="robots" content="index, follow"', 'name="robots" content="noindex, follow"');
+standaloneHTML = standaloneHTML.replace(
   /<link rel="stylesheet" href="([^"]+)">/g,
   (_, name) => `<style>${inlineCSS(resolve(dirname(source), name))}</style>`,
 );
-html = html.replace(
+standaloneHTML = standaloneHTML.replace(
   /<script src="([^"]+)"><\/script>/g,
   (_, name) => `<script>${readFileSync(resolve(dirname(source), name), "utf8")}</script>`,
 );
-html = html.replace(
+standaloneHTML = standaloneHTML.replace(
   /\b(src|href)="(\.\.\/[^"]+)"/g,
   (_, attr, asset) => `${attr}="${dataURL(resolve(dirname(source), asset))}"`,
 );
-const output = await minify(html, {
+const options = {
   caseSensitive: true,
   collapseWhitespace: true,
   removeComments: true,
   removeRedundantAttributes: true,
   minifyCSS: true,
   minifyJS: true,
-});
-const destination = resolve(root, "index.html");
-writeFileSync(destination + ".tmp", output + "\n");
-renameSync(destination + ".tmp", destination);
-console.log(
-  `Built index.html with ${encoded.size} embedded assets (${Math.ceil(Buffer.byteLength(output) / 1024)} KiB).`,
-);
+};
+const [web, standalone] = await Promise.all([
+  minify(webHTML, options),
+  minify(standaloneHTML, options),
+]);
+for (const [name, html] of [
+  ["portfolio-standalone.html", standalone],
+  ["index.html", web],
+]) {
+  const destination = resolve(root, name);
+  const temporary = destination + "." + process.pid + ".tmp";
+  writeFileSync(temporary, html + "\n");
+  renameSync(temporary, destination);
+  console.log(`Built ${name} (${Math.ceil(Buffer.byteLength(html) / 1024)} KiB).`);
+}
