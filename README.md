@@ -19,7 +19,7 @@ an edit and refresh the same address. Set `PORT` to choose a different port
 or `HOST=127.0.0.1` for a loopback-only preview.
 
 The generated `index.html` includes the artwork, fonts, scroll animation,
-and downloadable résumé. You can copy that single file and open it offline.
+and downloadable resume. You can copy that single file and open it offline.
 External articles, repositories, and profile links need an internet connection.
 
 ## Editing
@@ -39,6 +39,13 @@ catalogue, alternate drafts in `src/`, and build scripts.
 The experience section uses a single screen that changes from reader to phone
 as the document scrolls. Reduced motion, short viewports, and browsers with
 JavaScript disabled get four in-flow case studies with stills and source links.
+
+## Previous homepage
+
+The [previous homepage](src/previous-site/index.html) and its original assets
+are archived under `src/previous-site/`. The files match the production
+deployment at `d6c0edc`. Open the archived HTML directly to view it.
+GitHub Pages excludes the entire `src/` directory from the public site.
 
 ## Image sources
 
