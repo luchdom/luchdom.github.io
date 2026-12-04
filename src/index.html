@@ -10,6 +10,8 @@
   <meta name="theme-color" content="#090a0b">
   <link rel="canonical" href="https://luchdom.com/">
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="preload" as="image" href="../assets/portfolio/hero.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="font" href="../fonts/sora-latin.woff2" type="font/woff2" crossorigin>
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Lucas Domingues — Product Engineering &amp; AI-Driven Delivery">
   <meta property="og:description" content="Payments at Playlist, investments at Nubank, and the tools I build to help engineers ship and verify software.">
@@ -39,6 +41,23 @@
       "sameAs": ["https://github.com/luchdom", "https://www.linkedin.com/in/lucashdomingues/", "https://www.instagram.com/luchdom", "https://www.facebook.com/lucas.h.domingues"]
     }
   </script>
+  <script>
+    // Leave the ordinary CSS backgrounds in place when scripting or observation is unavailable.
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("defer-backdrops");
+      document.addEventListener("DOMContentLoaded", () => {
+        const experience = document.querySelector(".experience");
+        const observer = new IntersectionObserver(entries => {
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            experience.classList.add(...target.dataset.backdrops.split(" "));
+            observer.unobserve(target);
+          }
+        }, { rootMargin: "0px 0px -2px 0px" });
+        experience.querySelectorAll("[data-backdrops]").forEach(beat => observer.observe(beat));
+      });
+    }
+  </script>
   <link rel="stylesheet" href="../assets/portfolio/site.css">
   <link rel="stylesheet" href="../assets/portfolio/chapters.css">
   <link rel="stylesheet" href="../assets/portfolio/device.css">
@@ -46,7 +65,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="mast shell" id="top">
-    <a class="wordmark" href="#top" aria-label="Lucas Domingues, home">LD<span>.</span></a>
+    <a class="wordmark" href="#top" aria-label="LD. Lucas Domingues, home">LD<span>.</span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#playlist">Experience</a>
       <a href="#github">GitHub</a>
@@ -82,7 +101,7 @@
               <div class="ld-portal-top"><b>Merchant portal</b><span>Studio account</span></div>
               <div class="ld-slip-inner">
                 <div class="ld-slip-kicker">Hardware order · Stripe Terminal</div>
-                <h4>Terminal reader</h4>
+                <p class="ld-slip-title">Terminal reader</p>
                 <div class="ld-line-item"><span>Delivery</span><b>Studio front desk</b></div>
                 <div class="ld-line-item"><span>Quantity</span><b>1 reader</b></div>
                 <div class="ld-order-status"><i>✓</i> Order confirmed</div>
@@ -90,7 +109,7 @@
             </div>
             <div class="ld-oldphone">
               <div class="ld-oldcase"><div class="ld-oldglass">
-                <img class="ld-invest-mark" src="../assets/portfolio/nuinvest-official.svg" alt="NuInvest" width="131" height="25">
+                <span class="ld-invest-mark"></span>
               </div></div>
             </div>
             <div class="ld-machine">
@@ -117,7 +136,7 @@
                   <div class="ld-phone-bar"></div>
                 </div>
                 <div class="ld-destination">
-                  <img class="ld-nu-mark" src="../assets/portfolio/nu-official.svg" alt="" width="40" height="40">
+                  <span class="ld-nu-mark"></span>
                   <span>Nubank</span>
                 </div>
                 <div class="ld-bridge">
@@ -149,7 +168,7 @@
         </nav>
       </div>
       <div class="experience-steps">
-        <section class="beat red-case" id="playlist" aria-label="Playlist, self-service ordering">
+        <section class="beat red-case" id="playlist" data-backdrops="studio" aria-label="Playlist, self-service ordering">
           <div class="case-copy">
             <div class="case-text">
               <p class="eyebrow">Lead Software Engineer · Payments &amp; POS</p>
@@ -163,7 +182,7 @@
           </div>
           <img class="still" src="../assets/portfolio/reader-order.webp" width="620" height="460" loading="lazy" alt="A merchant orders a Stripe Terminal reader for a studio front desk.">
         </section>
-        <section class="beat red-case" id="checkout" aria-label="Playlist, checkout reliability">
+        <section class="beat red-case" id="checkout" data-backdrops="studio entrance" aria-label="Playlist, checkout reliability">
           <div class="case-copy">
             <div class="case-text">
               <p class="eyebrow">Lead Software Engineer · Payments &amp; POS</p>
@@ -174,7 +193,7 @@
           </div>
           <img class="still" src="../assets/portfolio/reader-retry.webp" width="620" height="460" loading="lazy" alt="After a status timeout the reader checks the same payment again. The log confirms capture before tips and receipt.">
         </section>
-        <section class="beat nu-case" id="nubank" aria-label="Nubank, Modo Rua for investments">
+        <section class="beat nu-case" id="nubank" data-backdrops="studio entrance exterior" aria-label="Nubank, Modo Rua for investments">
           <div class="case-copy">
             <div class="case-text">
               <p class="eyebrow">Tech Lead · Investments</p>
@@ -190,7 +209,7 @@
           </div>
           <img class="still" src="../assets/portfolio/modo-rua.webp" width="620" height="460" loading="lazy" alt="The Nubank phone hides the investment balance outside trusted Wi-Fi.">
         </section>
-        <section class="beat nu-case one-app" id="one-app" aria-label="Nubank, One app">
+        <section class="beat nu-case one-app" id="one-app" data-backdrops="studio entrance exterior" aria-label="Nubank, One app">
           <div class="case-copy">
             <div class="case-text">
               <p class="eyebrow">Tech Lead · Investments</p>
@@ -246,6 +265,7 @@
       <div class="footer-links">
         <a class="text-link" href="https://www.linkedin.com/in/lucashdomingues/">LinkedIn <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="https://github.com/luchdom">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="text-link" data-web-only href="../portfolio-standalone.html" download="Lucas_Domingues_Portfolio.html">Download offline copy <span aria-hidden="true">↓</span></a>
       </div>
       <div class="colophon"><span>Lucas Domingues</span><a href="#top">Back to top ↑</a></div>
     </div>

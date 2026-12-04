@@ -62,7 +62,7 @@
     monospace;
   color: #6e4b41;
 }
-.ld-slip-inner h4 {
+.ld-slip-title {
   font:
     500 31px/1.1 Sora,
     sans-serif;
@@ -528,8 +528,9 @@
 }
 .ld-invest-mark {
   width: 85%;
-  height: auto;
+  aspect-ratio: 131 / 25;
   display: block;
+  background: url("nuinvest-official.svg") center / contain no-repeat;
 }
 .ld-destination {
   position: absolute;
@@ -549,7 +550,13 @@
   width: 75px;
   height: 75px;
   display: block;
+  background: url("nu-official.svg") center / contain no-repeat;
   filter: brightness(0) invert(1);
+}
+@media screen {
+  .defer-backdrops .experience:not(.exterior) :is(.ld-invest-mark, .ld-nu-mark) {
+    background-image: none;
+  }
 }
 .ld-destination span {
   font:

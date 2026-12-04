@@ -18,9 +18,14 @@ Wi-Fi, use the network address printed by the preview command. Rebuild after
 an edit and refresh the same address. Set `PORT` to choose a different port
 or `HOST=127.0.0.1` for a loopback-only preview.
 
-The generated `index.html` includes the artwork, fonts, scroll animation,
-and downloadable resume. You can copy that single file and open it offline.
-External articles, repositories, and profile links need an internet connection.
+The live `index.html` references cacheable styles, scripts, fonts, images, and
+the resume PDF. The hero image and its main font load first. The scroll
+sequence requests each background as the visitor approaches its chapter.
+
+The same build produces [portfolio-standalone.html](portfolio-standalone.html).
+Use **Download offline copy** in the footer to save it. This single HTML file
+includes the artwork, fonts, animation, and resume PDF. External articles,
+repositories, and profile links need an internet connection.
 
 ## Editing
 

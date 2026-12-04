@@ -10,6 +10,7 @@ const host = process.env.HOST || "0.0.0.0";
 const routes = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
+  ["/portfolio-standalone.html", "portfolio-standalone.html"],
   ["/design-system/", "src/design-system/index.html"],
   ["/favicon.ico", "favicon.ico"],
   ["/og-image.png", "og-image.png"],

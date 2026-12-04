@@ -149,6 +149,17 @@
   background: #571313;
   color: #fff7f1;
 }
+@media screen {
+  .defer-backdrops .experience:not(.studio) {
+    --studio-photo: none;
+  }
+  .defer-backdrops .experience:not(.entrance) {
+    --nubank-entrance: none;
+  }
+  .defer-backdrops .experience:not(.exterior) {
+    --nubank-exterior: none;
+  }
+}
 .beat {
   position: relative;
   isolation: isolate;
