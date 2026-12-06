@@ -32,13 +32,21 @@ function inlineCSS(file) {
   );
 }
 
+function rewriteLocalAssets(markup, urlFor) {
+  return markup
+    .replace(/\b(src|href|data)="(\.\.\/[^"]+)"/g, (_, attr, path) => `${attr}="${urlFor(path)}"`)
+    .replace(/\bsrcset="([^"]+)"/g, (_, candidates) => {
+      const urls = candidates.replace(/(^|,\s*)(\.\.\/[^\s,]+)/g, (_, prefix, path) => prefix + urlFor(path));
+      return `srcset="${urls}"`;
+    });
+}
+
 const sourceHTML = readFileSync(source, "utf8");
 // The source lives one level below the two generated pages.
-const webHTML = sourceHTML.replace(/\b(src|href)="\.\.\//g, '$1="');
+const webHTML = rewriteLocalAssets(sourceHTML, path => path.slice(3));
 
 let standaloneHTML = sourceHTML
   .replace(/<link rel="preload"[^>]*>/g, "")
-  .replace(/<a\b[^>]*\bdata-web-only\b[^>]*>[\s\S]*?<\/a>/g, "")
   .replace('href="../assets/portfolio/Lucas_Domingues_Resume.pdf"', 'href="#resume-document"')
   .replace(/\bhref="\/(?!\/)/g, 'href="https://luchdom.com/')
   .replace("</body>", () => readFileSync(resolve(root, "src/pages/offline-resume.html"), "utf8") + "\n</body>")
@@ -51,9 +59,9 @@ standaloneHTML = standaloneHTML.replace(
   /<script src="([^"]+)"><\/script>/g,
   (_, name) => `<script>${readFileSync(resolve(dirname(source), name), "utf8")}</script>`,
 );
-standaloneHTML = standaloneHTML.replace(
-  /\b(src|href|data)="(\.\.\/[^"]+)"/g,
-  (_, attr, asset) => `${attr}="${dataURL(fileURLToPath(new URL(asset, sourceURL)))}"`,
+standaloneHTML = rewriteLocalAssets(
+  standaloneHTML,
+  asset => dataURL(fileURLToPath(new URL(asset, sourceURL))),
 );
 const options = {
   caseSensitive: true,

@@ -22,10 +22,10 @@ The live `index.html` references cacheable styles, scripts, fonts, images, and
 the resume PDF. The hero image and its main font load first. The scroll
 sequence requests each background as the visitor approaches its chapter.
 
-The same build produces [portfolio-standalone.html](portfolio-standalone.html).
-Use **Download offline copy** in the footer to save it. This single HTML file
-includes the artwork, fonts, animation, and Resume PDF. The fixed **Resume**
-link opens the PDF in a new tab on the live site and in the downloaded copy.
+The same build produces [portfolio-standalone.html](portfolio-standalone.html),
+a single HTML file with the artwork, fonts, animation, and Resume PDF. The
+fixed **Resume** link opens the PDF in a new tab on the live site and in the
+standalone file.
 Links to the public reading pages, articles, repositories, and profiles need an
 internet connection.
 
@@ -66,5 +66,8 @@ The Nubank case studies use the building photograph from
 [TI Inside](https://tiinside.com.br/wp-content/uploads/2024/03/Nubank-predio-jpg.webp)
 and the office exterior from
 [Suno](https://files.sunoresearch.com.br/n/uploads/2026/12/Nubank-office-2-1-scaled-1-jpg.webp).
-The featured project image comes from the
+The psiu screenshot comes from the
 [psiu repository](https://github.com/luchdom/psiu/blob/main/docs/images/psiu-workspace.png).
+The Software Factory dashboard preview uses the repository’s
+[desktop artwork](https://github.com/luchdom/software-factory/blob/dbc6d8f9804851e8e89eae4ab73dc6e3fa07bad9/docs/images/software-factory-overview.webp)
+and [mobile artwork](https://github.com/luchdom/software-factory/blob/dbc6d8f9804851e8e89eae4ab73dc6e3fa07bad9/docs/images/software-factory-overview-mobile.webp).
