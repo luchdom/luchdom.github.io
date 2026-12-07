@@ -66,8 +66,6 @@ The Nubank case studies use the building photograph from
 [TI Inside](https://tiinside.com.br/wp-content/uploads/2024/03/Nubank-predio-jpg.webp)
 and the office exterior from
 [Suno](https://files.sunoresearch.com.br/n/uploads/2026/12/Nubank-office-2-1-scaled-1-jpg.webp).
-The psiu screenshot comes from the
-[psiu repository](https://github.com/luchdom/psiu/blob/main/docs/images/psiu-workspace.png).
 The Software Factory dashboard preview uses the repository’s
 [desktop artwork](https://github.com/luchdom/software-factory/blob/dbc6d8f9804851e8e89eae4ab73dc6e3fa07bad9/docs/images/software-factory-overview.webp)
 and [mobile artwork](https://github.com/luchdom/software-factory/blob/dbc6d8f9804851e8e89eae4ab73dc6e3fa07bad9/docs/images/software-factory-overview-mobile.webp).

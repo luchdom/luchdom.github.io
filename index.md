@@ -16,10 +16,9 @@ I led the release of Modo Rua for investments. On a separate squad, I led techni
 
 ## Public projects
 
-- [psiu](https://github.com/luchdom/psiu) transcribes meetings and translates spoken English into Brazilian Portuguese on the device.
+- [software-factory](https://github.com/luchdom/software-factory) is a local dashboard for following Codex work and reviewing what each run verified.
 - [saas](https://github.com/luchdom/saas) is a reference retail application built with Next.js, ASP.NET Core and PostgreSQL.
 - [ai-toolkit](https://github.com/luchdom/ai-toolkit) contains the agent skills and instructions I reuse across projects.
-- [software-factory](https://github.com/luchdom/software-factory) is a local dashboard for following Codex work and reviewing what each run verified.
 
 ## Further reading
 

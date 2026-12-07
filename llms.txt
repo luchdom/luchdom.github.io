@@ -22,7 +22,7 @@
 - [Playlist checkout](https://luchdom.com/#checkout) — payment capture, retries and monitoring.
 - [Nubank Modo Rua](https://luchdom.com/#nubank) — protection for investments outside trusted networks.
 - [Nubank One app](https://luchdom.com/#one-app) — the move from NuInvest to the Nubank app.
-- [Public projects](https://luchdom.com/#github) — psiu, saas, ai-toolkit and software-factory.
+- [Public projects](https://luchdom.com/#github) — software-factory, saas and ai-toolkit.
 
 ## Site navigation
 
