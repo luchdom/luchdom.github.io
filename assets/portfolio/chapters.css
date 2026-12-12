@@ -1,6 +1,6 @@
 /* The opening and navigation share the same edge as the editorial sections. */
 .mast {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -10,6 +10,22 @@
   gap: clamp(20px, 5vw, 84px);
   min-height: clamp(70px, 10svh, 100px);
   color: #f6f3ed;
+  transition: color 0.25s ease;
+}
+.mast.on-light,
+.mast.on-dark {
+  background: #f2f0e9eb;
+  box-shadow: 0 0 0 100vmax #f2f0e9eb;
+  clip-path: inset(0 -100vmax);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.mast.on-light {
+  color: var(--ink);
+}
+.mast.on-dark {
+  background: #101111eb;
+  box-shadow: 0 0 0 100vmax #101111eb;
 }
 .main-nav {
   display: flex;
@@ -29,6 +45,7 @@
 .hero {
   isolation: isolate;
   position: relative;
+  overflow: clip;
   color: #f4f2ee;
   background: #08090a;
 }
@@ -37,7 +54,9 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("hero.webp") center center / cover no-repeat;
+  background:
+    linear-gradient(180deg, transparent 70%, #1d0707 100%),
+    url("hero.webp") center center / cover no-repeat;
 }
 .hero-inner {
   min-height: max(700px, 100svh);
@@ -98,6 +117,31 @@
   margin-top: 0.62em;
   border-radius: 50%;
   background: #c3c1ba;
+}
+.proof {
+  gap: clamp(10px, 1.6svh, 16px);
+}
+.proof li {
+  display: grid;
+  grid-template-columns: 5.4em 1fr;
+  font-size: clamp(0.94rem, 1.09vw, 1.2rem);
+  column-gap: 0.9rem;
+  align-items: baseline;
+}
+.proof li::before {
+  display: none;
+}
+.proof strong {
+  grid-row: span 2;
+  color: #f4f2ee;
+  font-size: 1.85em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+.proof small {
+  color: #9b9994;
+  font: 400 0.7rem/1.5 var(--mono);
 }
 .hero-link {
   display: inline-flex;
@@ -361,25 +405,65 @@
 .case-jumps a {
   position: relative;
   display: block;
-  padding: 10px 0 6px;
+  padding: 11px 0 6px;
   min-height: 40px;
-  border-top: 1px solid #ffffff66;
-  color: #f0e1dc;
+  border-top: 1px solid #ffffff40;
+  color: #ffffffa8;
   text-decoration: none;
-  font: 400 0.75rem/1.55 var(--mono);
+  font: 400 0.78rem/1.55 var(--mono);
+  transition: color 0.2s ease;
 }
-.case-jumps a[aria-current]::before {
+.case-jumps a::before {
   content: "";
   position: absolute;
   inset: -2px 0 auto;
-  border-top: 3px solid #fff3e7;
+  height: 3px;
+  background: #fff3e7;
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+}
+.case-jumps a span {
+  margin-right: 0.7em;
+  opacity: 0.55;
 }
 .case-jumps a[aria-current],
 .case-jumps a:hover {
   color: white;
 }
+.case-jumps a[aria-current] span {
+  opacity: 1;
+}
+/* As the GitHub section slides over, the story dims. */
+.experience.is-live .story-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #050306;
+  opacity: calc(var(--leave, 0) * 0.65);
+  pointer-events: none;
+}
+
 .projects {
   background: var(--paper);
+}
+.experience.is-live + .projects {
+  position: relative;
+  z-index: 2;
+  margin-top: -45svh;
+  border-radius: clamp(22px, 3vw, 44px) clamp(22px, 3vw, 44px) 0 0;
+  box-shadow: 0 -28px 70px #00000059;
+}
+.section-intro {
+  display: grid;
+  gap: 1rem;
+}
+.section-lede {
+  max-width: 46ch;
+  margin-top: clamp(14px, 2vw, 28px);
+  font-size: clamp(1rem, 1.3vw, 1.3rem);
+  line-height: 1.55;
+  letter-spacing: -0.024em;
 }
 .projects,
 .contact {
@@ -431,8 +515,8 @@
 }
 .contact {
   display: flex;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 72vh;
+  min-height: 72svh;
   background: #101111;
   color: #f2f0e9;
   padding-bottom: clamp(24px, 3vw, 48px);
@@ -461,6 +545,34 @@
 }
 .email span {
   display: inline-block;
+}
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+}
+.copy-email {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid #6f716b;
+  border-radius: 2rem;
+  background: transparent;
+  color: inherit;
+  font: 500 0.85rem/1 var(--font);
+  cursor: pointer;
+}
+.copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.copy-email:hover {
+  background: #f2f0e9;
+  color: #101111;
 }
 .footer-links {
   display: flex;
@@ -495,8 +607,8 @@
     padding-top: clamp(105px, 15svh, 175px);
   }
   .hero::before {
-    background-size: auto 78%;
-    background-position: 68% bottom;
+    background-size: 100% 100%, auto 64%;
+    background-position: center, 100% 92%;
   }
   .hero::after {
     content: "";
@@ -579,6 +691,9 @@
   }
   .case-jumps a {
     font-size: clamp(0.57rem, 2.45vw, 0.72rem);
+  }
+  .case-jumps a span {
+    display: none;
   }
   .ld-red {
     background-position: 62% center;
@@ -697,5 +812,48 @@
   }
   .case-jumps {
     bottom: max(5px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Scroll-driven polish where supported; other browsers keep the still layout. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      view-timeline: --hero block;
+    }
+    .hero::before {
+      animation: hero-art linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .hero-inner {
+      animation: hero-copy linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 45%;
+    }
+    .feature,
+    .repo-row {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes hero-art {
+  to {
+    transform: scale(1.14) translateY(4%);
+    opacity: 0.35;
+  }
+}
+@keyframes hero-copy {
+  to {
+    transform: translateY(-9svh);
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(56px);
+    opacity: 0;
   }
 }
